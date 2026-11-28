@@ -425,32 +425,6 @@ def plot_nhood_enrichment(df, stats_df, title, save_path, group_colors,
     return fig, ax, stats_df
 
 
-# ---------------------------------------------------------------------------
-# Ripley's L for a single cell type, per sample
-# ---------------------------------------------------------------------------
-def ripley_l_single_type(adata, cell_type, label_key="anno_broad_SyS", sample_key="sample_ID",
-                         group_key="group", max_cells=8000, max_dist=50, n_simulations=100, seed=None):
-    """Ripley's L for cells of one type in each sample (subsampled to `max_cells`
-    to keep memory manageable). Returns a long table with L(r) - r."""
-    import squidpy as sq
-
-    condition_map = adata.obs.drop_duplicates(sample_key).set_index(sample_key)[group_key]
-    records = []
-    for sample in adata.obs[sample_key].unique():
-        sub = adata[(adata.obs[sample_key] == sample) & (adata.obs[label_key] == cell_type)].copy()
-        sub.obs[label_key] = sub.obs[label_key].cat.remove_unused_categories()
-        if sub.n_obs > max_cells:
-            sc.pp.subsample(sub, n_obs=max_cells, random_state=0)
-        kw = dict(seed=seed) if seed is not None else {}
-        sq.gr.ripley(sub, cluster_key=label_key, mode="L", n_simulations=n_simulations,
-                     max_dist=max_dist, **kw)
-        obs = sub.uns[f"{label_key}_ripley_L"]["L_stat"].copy()
-        obs["L_minus_r"] = obs["stats"] - obs["bins"]
-        obs["sample_ID"], obs["group"] = sample, condition_map[sample]
-        records.append(obs)
-    return pd.concat(records, ignore_index=True)
-
-
 def plot_nhood_shift(stats_df, title, save_path, figsize=(6, 8)):
     """Horizontal bars of diff = mean(NP137) - mean(CTRL) of the min-max normalised
     neighbourhood-enrichment z-scores (blue = lower in NP137, red = higher)."""

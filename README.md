@@ -45,7 +45,7 @@ Xenium output (8 sections)
   │        └─ scripts/run_banksy_clustering.py --lam 0.8  (Leiden)
   │      → named domains
   ├─ 07  Figures: UMAP, EMT / stemness statistics, neighbourhood enrichment       (Fig. 5, Supp. 7C, 8)
-  └─ 08  Figures: spatial domains, CellCharter enrichment, Ripley's L
+  └─ 08  Figures: spatial domains, CellCharter enrichment
 ```
 
 Key methods
@@ -64,8 +64,6 @@ Key methods
 - **Neighbourhood enrichment:** squidpy `nhood_enrichment` per sample on a 50 µm radius graph. For each target cell
   type, the z-scores are min-max normalised within each sample, then CTRL and NP137 are compared with Student's t-test.
 - **Domain-level enrichment:** CellCharter `enrichment`, `nhood_enrichment` and `diff_nhood_enrichment`.
-- **Clustering of single cell types:** Ripley's L (squidpy) for r ≤ 50 µm. The area under L(r) − r is compared with
-  Welch's t-test.
 
 ---
 
@@ -184,8 +182,8 @@ python -m ipykernel install --user --name xenium.prime
 
    Each step writes the intermediate files that the next one reads, and the file names are defined in `config.py`.
 
-Random seeds are fixed (`SEED = 36` for the `xenium.prime` notebooks, `33` for the `cellcharter-env` notebooks; gene scores use seeds 0 and 2244 with single-threaded BLAS; plus explicit seeds for UMAP, neighbourhood
-enrichment and Ripley's L). BANKSY and Leiden results can still vary slightly between package versions.
+Random seeds are fixed (`SEED = 36` for the `xenium.prime` notebooks, `33` for the `cellcharter-env` notebooks; gene scores use seeds 0 and 2244 with single-threaded BLAS; plus explicit seeds for UMAP and neighbourhood
+enrichment). BANKSY and Leiden results can still vary slightly between package versions.
 
 ## Data availability
 
