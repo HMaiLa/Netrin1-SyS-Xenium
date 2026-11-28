@@ -1,0 +1,21 @@
+# data and outputs never go in the repo
+*.h5ad
+*.h5
+*.zarr/
+*.pkl
+*.parquet
+*.csv.gz
+*.tar
+*.tgz
+*.zip
+output/
+figures*/
+data/
+
+# notebooks / python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
