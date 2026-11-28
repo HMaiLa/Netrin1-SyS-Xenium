@@ -5,10 +5,10 @@ Status: updated — final version used for the manuscript.
 Run as a script (not in Jupyter) because of memory use on ~500k cells:
 
     python scripts/run_banksy_clustering.py --lam 0.2   # cell typing     (after notebook 01 §4)
-    python scripts/run_banksy_clustering.py --lam 0.8   # spatial domains (after notebook 03 §3)
+    python scripts/run_banksy_clustering.py --lam 0.8   # spatial domains (after notebook 06 §3)
 
-Input  : adata_banksy_samples_wHarmony_<date>.h5ad   (written by notebook 01 / 03)
-Output : BANKSY_leiden_harmony_samples_nn25[_niche_repeat].pkl  (read by notebook 01 §6 / 03 §5)
+Input  : adata_banksy_samples_wHarmony_<date>.h5ad   (written by notebook 01 / 06)
+Output : BANKSY_leiden_harmony_samples_nn25[_niche_repeat].pkl  (read by notebook 01 §6 / 06 §5)
 """
 import argparse
 import sys

@@ -4,9 +4,9 @@ The analysis used two Jupyter kernels on a Linux VM (x86-64, CUDA-enabled PyTorc
 
 | File | Kernel | Notebooks |
 |---|---|---|
-| `xenium.prime_environment.yml` | `xenium.prime` | 01–03, E1 |
-| `xenium.prime_requirements.txt` | `xenium.prime` | 01–03, E1 |
-| `cellcharter-env_requirements.txt` | `cellcharter-env` | 04–05, E2–E3 |
+| `xenium.prime_environment.yml` | `xenium.prime` | 01, 02, 03, 06 |
+| `xenium.prime_requirements.txt` | `xenium.prime` | 01, 02, 03, 06 |
+| `cellcharter-env_requirements.txt` | `cellcharter-env` | 04, 05, 07, 08 |
 
 Key versions in `xenium.prime`: Python 3.12.13, scanpy 1.11.5, squidpy 1.8.1, anndata 0.12.10, numpy 1.26.4,
 pandas 2.3.3, harmonypy 0.2.0, umap-learn 0.5.11, leidenalg 0.11.0.

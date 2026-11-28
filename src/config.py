@@ -19,18 +19,18 @@ BANKSY_CELLTYPE_DIR = OUTPUT_DIR / "Banksy_matrix_sample_h5ad"        # per-samp
 BANKSY_NICHE_DIR = OUTPUT_DIR / "Banksy_matrix_sample_h5ad_niche"     # per-sample BANKSY matrices, lambda = 0.8
 COUNTS_EXPORT_DIR = OUTPUT_DIR / "counts"                 # per-sample count matrices for data deposition
 
-FIG_DIR = PROJECT_DIR / "analysis" / "figures_Sep26"                          # notebook 04
-FIG_DIR_SPATIAL_DOMAIN = PROJECT_DIR / "analysis" / "figures_BANKSY_spatialdomain"  # notebooks 03, 05
+FIG_DIR = PROJECT_DIR / "analysis" / "figures_Sep26"                          # notebooks 05, 07
+FIG_DIR_SPATIAL_DOMAIN = PROJECT_DIR / "analysis" / "figures_BANKSY_spatialdomain"  # notebooks 06, 08
 
 # ---------------------------------------------------------------------------
 # Intermediate files (names as used for the manuscript)
 # ---------------------------------------------------------------------------
 H5AD_EXPR_FILTERED = OUTPUT_DIR / "adata_expr_filtered_normalized.h5ad"                       # 01
-H5AD_EXPR_BANKSY = OUTPUT_DIR / "adata_expr_filtered_normalized_wBanksyLabel.h5ad"            # 01 -> 02
+H5AD_EXPR_BANKSY = OUTPUT_DIR / "adata_expr_filtered_normalized_wBanksyLabel.h5ad"            # 01 -> 02, 03, 04
 H5AD_TME = OUTPUT_DIR / "tme_subsets.h5ad"                                                    # 02
-H5AD_EXPR_CELLCHARTER = OUTPUT_DIR / "adata_expr_filtered_normalized_wBanksyLabel_cellcharter.h5ad"  # earlier/ -> 03, 04
-H5AD_EXPR_DOMAIN = OUTPUT_DIR / "adata_expr_filtered_normalized_wBanksyLabel_wSpatialDomain.h5ad"    # 03 -> 05
-H5AD_SYS_SCORES = OUTPUT_DIR / "SyS_only_repeat.h5ad"                                         # earlier/ -> 04
+H5AD_EXPR_CELLCHARTER = OUTPUT_DIR / "adata_expr_filtered_normalized_wBanksyLabel_cellcharter.h5ad"  # 04, 05 -> 06, 07
+H5AD_EXPR_DOMAIN = OUTPUT_DIR / "adata_expr_filtered_normalized_wBanksyLabel_wSpatialDomain.h5ad"    # 06 -> 08
+H5AD_SYS_SCORES = OUTPUT_DIR / "SyS_only_repeat.h5ad"                                         # 03 -> 07
 
 # BANKSY, lambda = 0.2 (cell typing)
 H5AD_BANKSY_CONCAT = OUTPUT_DIR / "adata_banksy_concat_20260803.h5ad"
